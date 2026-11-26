@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SeniorFit | Academia Especializada na Terceira Idade</title>
+
+    <meta name="description" content="Descrição do projeto.">
+    <meta name="keywords" content="projeto, cidade, serviços">
+    <meta name="author" content="Nome da Equipe">
+
+    <link rel="canonical" href="https://seu-usuario.github.io/seu-repositorio/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Nome do Projeto">
+    <meta property="og:description" content="Conheça nosso projeto.">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#principal" class="skip">Pular para o conteúdo</a>
+
+    <header>
+        <div class="wrap head">
+            <a href="#" class="logo" data-track="logo">
+                <span class="logo-box">S</span>
+                <span>SeniorFit</span>
+            </a>
+
+            <nav aria-label="Menu principal">
+                <a href="#destaques" data-track="nav-destaques">Destaques</a>
+                <a href="#conteudo" data-track="nav-conteudo">Sobre / Guia</a>
+                <a href="#contato" class="btn" data-track="cta-topo">Participar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="principal">
+
+        <section class="hero" data-section="hero">
+            <div class="wrap grid2">
+
+                <div>
+                    <h1>Academia para idosos</h1>
+
+                    <p class="subtitulo">
+                        A SeniorFit oferece atividades físicas adaptadas para idosos,
+                        promovendo saúde, mobilidade, autonomia, bem-estar e qualidade
+                        de vida na melhor idade.
+
+                    </p>
+
+                    <div class="acoes">
+                        <a href="#contato" class="btn" data-track="cta-hero">
+                            Quero Participar →
+                        </a>
+
+                        <a href="#conteudo" class="btn btn-out" data-track="cta-saiba-mais">
+                            Saiba Mais
+                        </a>
+                    </div>
+                </div>
+
+                <aside class="card">
+                    <h3>Benefícios da atividade física na terceira idade</h3>
+                    <ul class="lista">
+                        <li>Importância do fortalecimento muscular</li>
+                        <li>Exercícios para melhorar o equilíbrio</li>
+                        <li>Saúde mental e atividade física</li>
+                    </ul>
+                </aside>
+
+            </div>
+        </section>
+
+        <section id="destaques" class="alt" data-section="destaques">
+            <div class="wrap">
+                <h2>O que oferecemos</h2>
+
+                <p class="subtexto">
+                    Conheça nossos principais serviços.
+                </p>
+
+                <div class="grid3">
+                    <article class="card">
+                        <h3>Envelhecimento ativo e saudável</h3>
+                        <p>A busca por qualidade de vida na terceira idade está crescendo.</p>
+                    </article>
+
+                    <article class="card">
+                        <h3>Saúde e prevenção   </h3>
+                        <p>Promovemos cuidados preventivos, acompanhamento da saúde e orientações para manter a disposição, prevenir doenças e melhorar a qualidade de vida. </p>
+                    </article>
+
+                    <article class="card">
+                        <h3> Socialização e bem-estar</h3>
+                        <p>Estimulamos a convivência social, o fortalecimento de vínculos, a autoestima e a participação em atividades que proporcionam alegria, integração e qualidade de vida.        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="conteudo" data-section="conteudo">
+            <div class="wrap conteudo">
+                <article>
+                    <h2>Como funciona na prática?</h2>
+
+                    <p>
+                        Visita a SeniorFit, participa de uma aula experimental e realiza sua matrícula
+
+                    </p>
+
+                    <h3> Pretende se exercitar ou se sentir saudável?</h3>
+                    <p> Na SeniorFit, acreditamos que nunca é tarde para começar a cuidar de si mesmo!</p>
+
+                    <h3>Como começar hoje mesmo?</h3>
+                    <p>Entre em contato, agende uma visita e venha conhecer nossas atividades! Comece hoje a cuidar da sua saúde, conquistar mais autonomia e viver a melhor idade com mais movimento e qualidade de vida.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="contato" class="alt" data-section="contato">
+            <div class="wrap">
+                <div class="form-box">
+
+                    <h2>Entre em contato / Inscreva-se</h2>
+
+                    <p class="subtexto">
+                        Preencha seus dados para atendimento.
+                    </p>
+
+                    <form id="formProjeto">
+
+                        <div class="campo">
+                            <label for="nome">Nome *</label>
+                            <input id="nome" required placeholder="Seu nome">
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">E-mail *</label>
+                            <input id="email" type="email" required placeholder="voce@email.com">
+                        </div>
+
+                        <div class="campo">
+                            <label for="interesse">Área de Interesse</label>
+                            <select id="interesse">
+                                <option>Informações Gerais</option>
+                                <option>Matrícula / Inscrição</option>
+                                <option>Voluntariado / Parceria</option>
+                                <option>Suporte / Outro</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="persona">Perfil</label>
+                            <select id="persona">
+                                <option value="estudante">Estudante</option>
+                                <option value="cliente">Cliente / Praticante</option>
+                                <option value="voluntario">Voluntário / Doador</option>
+                                <option value="empresa">Empresa / Parceiro</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="msg">Mensagem (opcional)</label>
+                            <textarea id="msg" rows="2" placeholder="Conte como podemos ajudar..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-full" data-track="form-submit">
+                            Enviar agora →
+                        </button>
+
+                        <div id="okMsg" class="ok-msg" role="status">
+                            ✅ Mensagem registrada com sucesso!
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap">
+            © 2026 Nome do Projeto — Desenvolvido com Template BuscaWeb
+        </div>
+    </footer>
+
+    <!-- Painel de Analytics -->
+    <button class="fab" id="dbgFab" aria-label="Abrir Analytics">
+        📊
+    </button>
+
+    <div class="dbg" id="dbgBox" role="dialog" aria-label="Telemetria local">
+
+        <strong>📊 Telemetria Local (localStorage)</strong>
+
+        <div class="dbg-stat">
+            <span>Eventos salvos</span>
+            <strong id="stEv">0</strong>
+        </div>
+
+        <div class="dbg-stat">
+            <span>Scroll máx.</span>
+            <strong id="stSc">0%</strong>
+        </div>
+
+        <div class="dbg-stat">
+            <span>Formulários</span>
+            <strong id="stFm">0</strong>
+        </div>
+
+        <div class="dbg-btns">
+            <button type="button" class="pri" id="btnExp">⬇️ Exportar JSON</button>
+            <button type="button" id="btnImp">⬆️ Importar JSON</button>
+            <button type="button" id="btnVer">👁️ Ver JSON</button>
+            <button type="button" id="btnClr">🗑️ Limpar</button>
