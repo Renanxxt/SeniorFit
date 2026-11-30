@@ -1,0 +1,50 @@
+{
+  "schema": "BuscaWeb-Site-Telemetry",
+  "exportedAt": "2026-11-30T20:10:16.500Z",
+  "seoMeta": {
+    "title": "SeniorFit | Academia Especializada na Terceira Idade",
+    "metaDescription": "Descrição do projeto.",
+    "canonical": "https://seu-usuario.github.io/seu-repositorio/",
+    "htmlLang": "pt-BR",
+    "hasViewport": true,
+    "h1Count": 1,
+    "h2Count": 3,
+    "h3Count": 6,
+    "totalImages": 0,
+    "imagesWithoutAlt": 0,
+    "hasSchemaJsonLd": false,
+    "ctaCount": 12,
+    "wordCount": 283
+  },
+  "eventos": [
+    {
+      "sessao": "sess_mx3pctjn",
+      "tipo": "page_view",
+      "timestamp": 1796069414292,
+      "url": "https://renanxxt.github.io/SeniorFit/",
+      "viewport": {
+        "w": 1034,
+        "h": 621
+      },
+      "scrollY": 0,
+      "dados": {
+        "titulo": "SeniorFit | Academia Especializada na Terceira Idade"
+      }
+    },
+    {
+      "sessao": "sess_mx3pctjn",
+      "tipo": "time_on_section",
+      "timestamp": 1796069414448,
+      "url": "https://renanxxt.github.io/SeniorFit/",
+      "viewport": {
+        "w": 1034,
+        "h": 621
+      },
+      "scrollY": 0,
+      "dados": {
+        "secao": "hero",
+        "duracao_s": 0
+      }
+    }
+  ]
+}
