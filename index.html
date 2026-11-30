@@ -2,6 +2,380 @@
 <html lang="pt-BR">
 
 <head>
+    <style>:root {
+    --primaria: #ff9900;
+    --primaria-esc: #ff9900;
+    --clara: #e0f2fe;
+    --texto: #0f172a;
+    --suave: #a85728;
+    --fundo: #ffffff;
+    --alt: #f8fafc;
+    --borda: #e2e8f0;
+    --ok: #16a34a;
+    --max: 1040px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: var(--texto);
+    background: var(--fundo);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--primaria);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--primaria);
+    color: #fff;
+    padding: 10px 16px;
+    z-index: 99;
+}
+
+.skip:focus {
+    left: 0;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, .95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--borda);
+}
+
+.wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 18px;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    gap: 12px;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: var(--texto);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--primaria);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--suave);
+    font-weight: 600;
+    font-size: .9rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background: var(--clara);
+    color: var(--primaria-esc);
+    text-decoration: none;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primaria);
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 99px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    font-size: .92rem;
+}
+
+.btn:hover {
+    background: var(--primaria-esc);
+    text-decoration: none;
+}
+
+.btn-out {
+    background: #fff;
+    color: var(--primaria);
+    border: 2px solid var(--primaria);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+section {
+    padding: 52px 0;
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--clara) 0%, #f8fafc 100%);
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.grid3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+h1 {
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+h3 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.alt {
+    background: var(--alt);
+}
+
+.lista {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.lista li::before {
+    content: '✓ ';
+    color: var(--ok);
+    font-weight: 900;
+}
+
+.subtitulo {
+    color: var(--suave);
+    margin: 12px 0 20px;
+}
+
+.subtexto {
+    color: var(--suave);
+    margin-bottom: 14px;
+}
+
+.acoes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.conteudo {
+    max-width: 780px;
+}
+
+.conteudo h3 {
+    margin-top: 18px;
+}
+
+.form-box {
+    max-width: 540px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.campo {
+    margin-bottom: 12px;
+}
+
+.campo label {
+    display: block;
+    font-size: .82rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.ok-msg {
+    display: none;
+    background: #dcfce7;
+    border: 1px solid var(--ok);
+    color: #166534;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    text-align: center;
+    font-weight: 700;
+}
+
+footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 30px 0;
+    font-size: .86rem;
+    text-align: center;
+}
+
+.fab {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 999;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #7c3aed;
+    color: #fff;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+}
+
+.dbg {
+    position: fixed;
+    bottom: 80px;
+    right: 18px;
+    z-index: 998;
+    width: 330px;
+    max-width: calc(100vw - 36px);
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 2px solid #7c3aed;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: .78rem;
+    display: none;
+}
+
+.dbg.on {
+    display: block;
+}
+
+.dbg-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed #334155;
+}
+
+.dbg-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.dbg-btns button {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #b16c1e;
+    padding: 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: .74rem;
+    font-weight: 700;
+}
+
+.dbg-btns button.pri {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    color: #fff;
+}
+
+.dbg textarea {
+    width: 100%;
+    height: 95px;
+    margin-top: 8px;
+    background: #020617;
+    color: #ff6600;
+    border: 1px solid #945d14;
+    border-radius: 6px;
+    padding: 6px;
+    font-family: monospace;
+    font-size: .68rem;
+}
+
+@media(max-width:740px) {
+    .grid2 {
+        grid-template-columns: 1fr;
+    }
+
+    .head {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}</style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -16,9 +390,6 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Nome do Projeto">
     <meta property="og:description" content="Conheça nosso projeto.">
-
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -221,3 +592,349 @@
             <button type="button" id="btnImp">⬆️ Importar JSON</button>
             <button type="button" id="btnVer">👁️ Ver JSON</button>
             <button type="button" id="btnClr">🗑️ Limpar</button>
+<script>
+(function () {
+    'use strict';
+
+    const CHAVE = 'buscaweb_aluno_analytics';
+
+    const sessId = 'sess_' + Date.now().toString(36);
+    const inicio = Date.now();
+
+    let scrollMax = 0;
+    let secAtual = null;
+    let secIni = null;
+    let formIni = false;
+    let formEnv = false;
+
+    function ler() {
+        try {
+            const dados = JSON.parse(localStorage.getItem(CHAVE) || '[]');
+            return Array.isArray(dados) ? dados : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function salvar(arr) {
+        try {
+            localStorage.setItem(CHAVE, JSON.stringify(arr));
+        } catch (e) {
+            console.warn('Não foi possível salvar os eventos.');
+        }
+    }
+
+    function reg(tipo, dados = {}) {
+        const arr = ler();
+
+        arr.push({
+            sessao: sessId,
+            tipo: tipo,
+            timestamp: Date.now(),
+            url: location.href,
+            viewport: {
+                w: innerWidth,
+                h: innerHeight
+            },
+            scrollY: scrollY,
+            dados: dados
+        });
+
+        salvar(arr);
+        atualizarUI();
+    }
+
+    function extrairSeoDom() {
+        const h1s = document.querySelectorAll('h1');
+        const imgs = [...document.querySelectorAll('img')];
+
+        const noAlt = imgs.filter(function (img) {
+            return !(img.getAttribute('alt') || '').trim();
+        }).length;
+
+        const txt = (document.body.innerText || '')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+        return {
+            title: document.title,
+            metaDescription:
+                document.querySelector('meta[name="description"]')?.content || '',
+            canonical:
+                document.querySelector('link[rel="canonical"]')?.href || '',
+            htmlLang: document.documentElement.lang || '',
+            hasViewport: !!document.querySelector('meta[name="viewport"]'),
+            h1Count: h1s.length,
+            h2Count: document.querySelectorAll('h2').length,
+            h3Count: document.querySelectorAll('h3').length,
+            totalImages: imgs.length,
+            imagesWithoutAlt: noAlt,
+            hasSchemaJsonLd:
+                !!document.querySelector('script[type="application/ld+json"]'),
+            ctaCount: document.querySelectorAll(
+                '[data-track],button,a.btn'
+            ).length,
+            wordCount: txt ? txt.split(' ').length : 0
+        };
+    }
+
+    function atualizarUI() {
+        const arr = ler();
+
+        document.getElementById('stEv').textContent = arr.length;
+        document.getElementById('stSc').textContent = scrollMax + '%';
+
+        document.getElementById('stFm').textContent =
+            arr.filter(x => x.tipo === 'form_submit').length;
+    }
+
+    // Visualização inicial
+    reg('page_view', { titulo: document.title });
+
+    // Captura de rolagem
+    addEventListener('scroll', function () {
+        const h = document.documentElement.scrollHeight - innerHeight;
+
+        const p = h > 0
+            ? Math.round((scrollY / h) * 100)
+            : 0;
+
+        if (p > scrollMax) {
+            scrollMax = p;
+
+            if (p % 25 === 0) {
+                reg('scroll', { profundidade: p });
+            }
+        }
+
+        atualizarUI();
+    }, { passive: true });
+
+    // Captura de cliques
+    document.addEventListener('click', function (e) {
+        if (e.target.closest('#dbgBox') ||
+            e.target.closest('#dbgFab')) return;
+
+        const cta = e.target.closest('[data-track]');
+
+        if (cta) {
+            reg('cta_click', {
+                track: cta.getAttribute('data-track'),
+                texto: (cta.textContent || '').trim().slice(0, 40),
+                x: e.clientX,
+                y: e.clientY
+            });
+        }
+
+        reg('click', {
+            x: e.clientX,
+            y: e.clientY,
+            scrollY: scrollY
+        });
+    });
+
+    // Tempo nas seções
+    if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function (ents) {
+            ents.forEach(function (en) {
+                const n = en.target.getAttribute('data-section');
+
+                if (en.isIntersecting) {
+                    if (secAtual && secIni) {
+                        reg('time_on_section', {
+                            secao: secAtual,
+                            duracao_s: Math.round((Date.now() - secIni) / 1000)
+                        });
+                    }
+
+                    secAtual = n;
+                    secIni = Date.now();
+
+                } else if (secAtual === n && secIni) {
+                    reg('time_on_section', {
+                        secao: n,
+                        duracao_s: Math.round((Date.now() - secIni) / 1000)
+                    });
+
+                    secAtual = null;
+                    secIni = null;
+                }
+            });
+        }, { threshold: 0.45 });
+
+        document.querySelectorAll('[data-section]').forEach(function (s) {
+            obs.observe(s);
+        });
+    }
+
+    // Formulário
+    const form = document.getElementById('formProjeto');
+
+    form.addEventListener('input', function () {
+        if (!formIni) {
+            formIni = true;
+            reg('form_start', {});
+        }
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        formEnv = true;
+
+        const nome = document.getElementById('nome').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const msg = document.getElementById('msg').value.trim();
+
+        reg('form_submit', {
+            nome_mascarado: nome
+                ? nome.split(' ')[0] + ' ***'
+                : '***',
+
+            email_mascarado: email.includes('@')
+                ? email.slice(0, 2) + '***@' + email.split('@')[1]
+                : '***',
+
+            telefone_mascarado: '—',
+
+            servico: document.getElementById('interesse').value,
+
+            persona_hint: document.getElementById('persona').value,
+
+            tem_mensagem: msg.length > 0,
+
+            tamanho_mensagem: msg.length
+        });
+
+        document.getElementById('okMsg').style.display = 'block';
+
+        form.reset();
+    });
+
+    // Encerramento da sessão
+    addEventListener('pagehide', function () {
+        if (formIni && !formEnv) {
+            reg('form_abandon', {});
+        }
+
+        if (secAtual && secIni) {
+            reg('time_on_section', {
+                secao: secAtual,
+                duracao_s: Math.round((Date.now() - secIni) / 1000)
+            });
+        }
+
+        reg('exit', {
+            duracao_total_s: Math.round((Date.now() - inicio) / 1000),
+            scroll_max: scrollMax
+        });
+    });
+
+    // Painel flutuante
+    document.getElementById('dbgFab').onclick = function () {
+        document.getElementById('dbgBox').classList.toggle('on');
+        atualizarUI();
+    };
+
+    // Visualizar JSON
+    document.getElementById('btnVer').onclick = function () {
+        const payload = {
+            schema: 'BuscaWeb-Site-Telemetry',
+            seoMeta: extrairSeoDom(),
+            eventos: ler()
+        };
+
+        document.getElementById('dbgJson').value =
+            JSON.stringify(payload, null, 2);
+    };
+
+    // Exportar JSON
+    document.getElementById('btnExp').onclick = function () {
+        const payload = {
+            schema: 'BuscaWeb-Site-Telemetry',
+            exportedAt: new Date().toISOString(),
+            seoMeta: extrairSeoDom(),
+            eventos: ler()
+        };
+
+        const blob = new Blob(
+            [JSON.stringify(payload, null, 2)],
+            { type: 'application/json' }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+
+        a.href = url;
+        a.download = 'telemetria-projeto-' + sessId + '.json';
+
+        a.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    // Importar JSON
+    document.getElementById('btnImp').onclick = function () {
+        document.getElementById('impFile').click();
+    };
+
+    document.getElementById('impFile').onchange = function (e) {
+        const f = e.target.files[0];
+
+        if (!f) return;
+
+        const rd = new FileReader();
+
+        rd.onload = function () {
+            try {
+                const parsed = JSON.parse(rd.result);
+
+                const incoming = Array.isArray(parsed)
+                    ? parsed
+                    : Array.isArray(parsed.eventos)
+                        ? parsed.eventos
+                        : null;
+
+                if (!incoming) {
+                    alert('JSON inválido.');
+                    return;
+                }
+
+                if (incoming.length > 10000) {
+                    alert('Arquivo muito grande para importar.');
+                    return;
+                }
+
+                const atual = ler();
+
+                salvar(atual.concat(incoming));
+
+                atualizarUI();
+
+                alert('✅ ' + incoming.length + ' evento(s) importado(s)!');
+
+            } catch (err) {
+                alert('Erro ao ler JSON: ' + err.message);
+            } finally {
+                e.target.value = '';
+            }
+        };
+
+        rd.readAsText(f);
+    };
+
+    // Limpar eventos
+    document.getElementById('btnClr').onclick = function () {
+        if (confirm('Limpar eventos locais?')) {
+            localStorage.removeItem(CHAVE);
+
+            document.getElementById('dbgJson').value = '';
+
+            atualizarUI();
+        }
+    };
+
+    atualizarUI();
+
+})();
+</script>
